@@ -1180,6 +1180,8 @@ body.cursor-hover .cursor-ring {
 
 
 /* === RESPONSIVIDADE === */
+
+/* --- TABLET --- */
 @media (max-width: 1024px) {
   :root { --container-pad: 32px; }
 
@@ -1195,45 +1197,196 @@ body.cursor-hover .cursor-ring {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
 }
 
+/* --- MOBILE --- */
 @media (max-width: 768px) {
-  :root { --header-h: 60px; --container-pad: 20px; }
+  :root { --header-h: 56px; --container-pad: 20px; }
 
-  .about, .projects, .services, .process { padding: 80px 0; }
-  .contact { padding: 100px 0; }
+  .about, .projects, .services, .process { padding: 72px 0; }
+  .contact { padding: 80px 0; }
 
-  .hero { min-height: 100vh; }
+  /* ---- HERO MOBILE OTIMIZADO ----
+     Best practices aplicadas:
+     - Hero ocupa 100vh mas conteúdo compacto e acima do fold
+     - Card lateral escondido (reduz scroll desnecessário)
+     - Apenas 1 CTA principal visível, secundário menor
+     - Decorativos escondidos
+     - Tipografia reduzida mas legível
+     - Scroll indicator escondido
+  */
 
-  .hero-content {
-    flex-direction: column; justify-content: center;
-    gap: 32px;
-    padding-top: calc(var(--header-h) + 24px);
-    padding-bottom: 80px;
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh; /* dynamic viewport height, evita barra do browser */
   }
 
-  .hero-left { max-width: 100%; }
-  .hero-title-line { font-size: clamp(1.6rem, 7vw, 2.4rem); }
-  .hero-right { width: 100%; max-width: 100%; }
-  .hero-deco--circle { width: 150px; height: 150px; }
-  .hero-scroll-indicator { bottom: 24px; }
+  .hero-content {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: calc(var(--header-h) + 16px) var(--container-pad) 32px;
+    height: 100vh;
+    height: 100dvh;
+  }
 
+  .hero-left {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+  }
+
+  /* Esconde o card de serviços no mobile — muito conteúdo para 1 tela */
+  .hero-right {
+    display: none;
+  }
+
+  /* Tag menor */
+  .hero-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  /* Título compacto mas impactante */
+  .hero-title {
+    margin-bottom: 16px;
+  }
+
+  .hero-title-line {
+    font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+    line-height: 1.08;
+  }
+
+  /* Subtítulo mais curto */
+  .hero-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 100%;
+    /* Limita a 3 linhas no mobile para manter compacto */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Botões lado a lado, compactos */
+  .hero-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .hero-buttons .btn {
+    padding: 12px 20px;
+    font-size: 0.8rem;
+    min-height: 44px; /* tappable area mínimo */
+  }
+
+  .hero-buttons .btn-arrow {
+    font-size: 0.9rem;
+  }
+
+  /* Esconde decorativos no mobile */
+  .hero-deco { display: none; }
+
+  /* Scroll indicator mais discreto */
+  .hero-scroll-indicator {
+    bottom: 16px;
+    font-size: 0.6rem;
+  }
+
+  .hero-scroll-indicator .scroll-line {
+    height: 24px;
+  }
+
+  /* ---- FIM HERO MOBILE ---- */
+
+  /* Dots menores e mais discretos */
+  .section-dots {
+    right: 8px;
+    gap: 10px;
+  }
+
+  .section-dots .dot {
+    width: 7px;
+    height: 7px;
+    cursor: pointer;
+  }
+
+  /* About */
   .about-stats { flex-wrap: wrap; gap: 24px; }
+
+  /* Grids */
   .services-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
-  .contact-buttons { flex-direction: column; align-items: center; }
+
+  /* Contato */
+  .contact-buttons { flex-direction: column; align-items: stretch; }
   .btn--large { width: 100%; justify-content: center; }
+
+  /* Contato deco */
+  .contact-deco { display: none; }
 
   /* Animações mais leves */
   .reveal, .reveal-left, .reveal-right { filter: none !important; }
   .reveal { transform: translateY(24px); }
   .reveal-left { transform: translateX(-30px); }
   .reveal-right { transform: translateX(30px); }
+
+  /* Section titles menores */
+  .section-title {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .section-header { margin-bottom: 40px; }
 }
 
+/* --- MOBILE SMALL --- */
 @media (max-width: 480px) {
-  .hero-title-line { font-size: clamp(1.4rem, 8vw, 2rem); }
-  .section-title { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .hero-title-line {
+    font-size: clamp(1.5rem, 8vw, 2.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.85rem;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Botões empilham se forem muito largos */
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .section-title { font-size: clamp(1.3rem, 5.5vw, 1.8rem); }
   .stat-num { font-size: 1.8rem; }
+
+  /* Esconde dots em telas muito pequenas */
+  .section-dots { display: none; }
+}
+
+/* --- MOBILE LANDSCAPE / SHORT SCREENS --- */
+@media (max-height: 600px) and (max-width: 900px) {
+  .hero-content {
+    padding-top: calc(var(--header-h) + 8px);
+    padding-bottom: 16px;
+  }
+
+  .hero-tag { display: none; }
+
+  .hero-title-line {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    -webkit-line-clamp: 2;
+    margin-bottom: 16px;
+  }
+
+  .hero-scroll-indicator { display: none; }
 }
 
 
